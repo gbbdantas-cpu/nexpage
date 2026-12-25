@@ -11,8 +11,8 @@ mkdirSync(OUT, { recursive: true })
 export const launch = () => chromium.launch({ channel: process.env.QA_CHANNEL ?? 'msedge', headless: true })
 
 /** Opens the site in a fresh visitor profile and collects everything the console or network complains about. */
-export async function visit(browser, { url = process.env.QA_URL ?? 'http://localhost:4173/', width = 1440, height = 900, mobile = false, query = '', permissions = [] } = {}) {
-  const ctx = await browser.newContext({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1, permissions })
+export async function visit(browser, { url = process.env.QA_URL ?? 'http://localhost:4173/', width = 1440, height = 900, mobile = false, reduced = false, query = '', permissions = [] } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1, reducedMotion: reduced ? 'reduce' : 'no-preference', permissions })
   const page = await ctx.newPage()
   const problems = []
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(`[${m.type()}] ${m.text().slice(0, 400)}`))

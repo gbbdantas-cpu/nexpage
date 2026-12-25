@@ -24,7 +24,6 @@ async function build(name, env) {
 const fill = async (page) => {
   await page.fill('#f-name', 'Ana & Co')
   await page.fill('#f-email', 'ana@example.com')
-  await page.fill('#f-company', 'Ana Ltda')
   await page.selectOption('#f-service', 'ecommerce')
   await page.fill('#f-message', 'Line one\nLine two: 100% ready?')
 }
@@ -71,7 +70,7 @@ async function send(browser) {
   ok('confirmed only after the service accepts, with the visitor’s address', s.kind === 'sent' && s.text.includes('ana@example.com'), s.text)
   ok('the form is empty again afterwards', !(await page.inputValue('#f-message')) && !(await page.inputValue('#f-service')))
   const m = got[0]
-  ok('every field arrives', m?.name === 'Ana & Co' && m.email === 'ana@example.com' && m.company === 'Ana Ltda' && m.service === 'E-commerce' && m.message.includes('Line two') && m.language === 'en' && m.subject === 'Project enquiry: E-commerce', JSON.stringify(m))
+  ok('every field arrives', m?.name === 'Ana & Co' && m.email === 'ana@example.com' && m.service === 'E-commerce' && m.message.includes('Line two') && m.language === 'en' && m.subject === 'Project enquiry: E-commerce', JSON.stringify(m))
   await page.locator('#contact form').screenshot({ path: join(OUT, 'form-sent.png') })
 
   got.length = 0; wait = 0; await fill(page)
@@ -92,7 +91,7 @@ async function mail(browser) {
   ok('opens a message to the configured address', u.pathname === MAIL, href)
   ok('subject and text survive special characters', q.get('subject') === 'Project enquiry: E-commerce' && q.get('body')?.includes('Ana & Co') && q.get('body').includes('Line one\r\nLine two: 100% ready?'), q.get('body'))
   ok('asks the visitor to press send, never says it was sent', s.kind === 'opened' && /press send/i.test(s.text) && !/was sent|accepted/i.test(s.text), s.text)
-  ok('the address is shown beside the form and in the footer', (await page.locator(`a[href="mailto:${MAIL}"]`).count()) === 2)
+  ok('the address is the contact button and stands in the footer', (await page.textContent('.contact-text a.button')) === MAIL && (await page.getAttribute('.footer-mail', 'href')) === `mailto:${MAIL}`)
   ok('no console problems', !problems.length, problems.join(' | '))
   await page.locator('#contact').screenshot({ path: join(OUT, 'form-mail.png') })
   await page.context().close(); server.close()

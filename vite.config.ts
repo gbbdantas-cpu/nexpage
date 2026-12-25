@@ -23,11 +23,14 @@ export default defineConfig(({ mode, command }) => {
             meta('og:image', `${site || './'}og.jpg`),
             meta('og:image:width', '1200'),
             meta('og:image:height', '630'),
-            meta('og:image:alt', 'The NexPage logo and name on a dark background'),
+            meta('og:image:alt', 'NexPage. We design. We develop.'),
             ...(site
               ? [
                   meta('og:url', site),
                   { tag: 'link', attrs: { rel: 'canonical', href: site }, injectTo: 'head' as const },
+                  ...[['x-default', ''], ['en', ''], ['pt-BR', '?lang=pt-BR'], ['fr-CA', '?lang=fr-CA']].map(([hreflang, query]) => ({
+                    tag: 'link', attrs: { rel: 'alternate', hreflang, href: site + query }, injectTo: 'head' as const,
+                  })),
                   {
                     tag: 'script',
                     attrs: { type: 'application/ld+json' },

@@ -35,6 +35,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang
     document.title = t.meta.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
+    // Each language has its own address for search engines. The tags are written in vite.config.ts.
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (canonical) canonical.href = document.querySelector<HTMLLinkElement>(`link[hreflang="${lang}"]`)!.href
   }, [lang, t])
   const value = useMemo(
     () => ({
@@ -42,6 +45,12 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       t,
       setLang: (l: Lang) => {
         set(l)
+        // An address such as ?lang=pt-BR follows the choice, or a reload would undo it
+        const url = new URL(location.href)
+        if (url.searchParams.has('lang')) {
+          url.searchParams.set('lang', l)
+          history.replaceState(history.state, '', url)
+        }
         try {
           localStorage.setItem(KEY, l)
         } catch {

@@ -1,22 +1,22 @@
 import { site } from '../config/site'
 import { useI18n } from '../i18n'
 import { MENU } from '../sections/sections'
-import { Wordmark } from './Brand'
+import { Logo } from './Logo'
 
 export function Footer() {
   const { t } = useI18n()
   return (
     <footer className="footer">
-      <div className="footer-line">
+      <div className="wrap footer-rows">
+        <a className="home" href="#home"><Logo /></a>
         <nav aria-label={t.ui.footer}>
           <ul>
-            {MENU.map((id) => <li key={id}><a href={`#${id}`}>{t.nav[id]}</a></li>)}
+            {[...MENU, 'contact' as const].map((id) => <li key={id}><a href={`#${id}`}><span className="line">{t.nav[id]}</span></a></li>)}
           </ul>
         </nav>
-        {site.email && <a className="footer-mail" href={`mailto:${site.email}`}>{site.email}</a>}
-        <p>© 2026 NexPage. {t.footer.rights}</p>
+        <p>Copyright © 2026 NexPage</p>
+        {site.email && <a className="footer-mail" href={`mailto:${site.email}`}><span className="line">{site.email}</span></a>}
       </div>
-      <Wordmark className="footer-mark" />
     </footer>
   )
 }

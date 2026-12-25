@@ -8,19 +8,18 @@ export interface Project {
   id: string
   name: string
   category: Text
+  /** One or two sentences. */
   description: Text
   technologies: string[]
-  /** Screenshot, 1600 x 1200 (4:3), WebP. Its edges may be cropped a little. Put the file in src/assets/projects and import it at the top of this file. */
+  /** Screenshot, 1600 x 1000, WebP. Put the file in src/assets/projects and import it at the top of this file. */
   image: string
   /** Address of the published website. Leave out if it is not public. */
   url?: string
-  /** One paragraph per entry. Shown when the visitor opens "Project details". */
-  details?: Text[]
 }
 
 /**
- * Every project on the website comes from this list, newest first. While it is empty, the page says that
- * the next chapter is being built. Add only real, finished work that the client agreed to show.
+ * Every project on the website comes from this list, newest first. While it is empty, the page says
+ * "Projects coming soon." Add only real, finished work that the client agreed to show.
  *
  * Example:
  *
@@ -34,7 +33,6 @@ export interface Project {
  *     technologies: ['React', 'TypeScript'],
  *     image: acme,
  *     url: 'https://example.com',
- *     details: [{ en: '…', 'pt-BR': '…', 'fr-CA': '…' }],
  *   },
  */
 export const projects: Project[] = []

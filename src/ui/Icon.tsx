@@ -1,24 +1,22 @@
-/** One icon set: 24-unit grid, 1.5 stroke, square corners. */
-const paths = {
-  code: 'M8 6 2.500 12 8 18M16 6l5.500 6-5.500 6',
-  layers: 'M3.500 3.500h11v11h-11zM9.500 9.500h11v11h-11z',
-  bag: 'M4.500 8h15v12.500h-15zM8.500 8V3.500h7V8',
-  page: 'M5.500 3.500h13v17h-13zM9 8h6M9 12h6',
-  server: 'M3.500 4.500h17v6h-17zM3.500 13.500h17v6h-17zM7 7.500h2.500M7 16.500h2.500',
-  add: 'M3.500 3.500h7v7h-7zM13.500 3.500h7v7h-7zM3.500 13.500h7v7h-7zM17 13.500v7M13.500 17h7',
-  arrow: 'M3.500 12H20M13.500 5.500 20 12l-6.500 6.500',
-  external: 'M6 18 18 6M8 6h10v10',
-  down: 'm6 9 6 6 6-6',
-  menu: 'M3 8.500h18M3 15.500h18',
-  close: 'm5 5 14 14M19 5 5 19',
-  mail: 'M3.500 5.500h17v13h-17zM3.500 6l8.500 7 8.500-7',
-  check: 'm4.500 12.500 5 5L20 7',
-  alert: 'M12 3.500 21.500 20h-19zM12 10v4.500M12 16.500v1',
-}
-export type IconName = keyof typeof paths
+import type { ReactNode } from 'react'
 
-export const Icon = ({ name, size = 20 }: { name: IconName; size?: number }) => (
-  <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false">
-    <path d={paths[name]} />
-  </svg>
+// Thin lines, square ends. "a" and "b" are the parts that move a little when a service card is under the pointer.
+const service = {
+  design: <><path d="M5.500 3.500h21v25h-21z" /><path className="a" d="M5.500 11.500h21" /><path className="b" d="M14.500 11.500v17" /></>,
+  development: <><path className="a" d="M10.500 8.500 3 16l7.500 7.500" /><path className="b" d="M21.500 8.500 29 16l-7.500 7.500" /><path d="M18.500 5.500l-5 21" /></>,
+  ecommerce: <><path d="M6 11.500h20l1.500 17h-23z" /><path className="a" d="M11.500 15.500V8a4.500 4.500 0 0 1 9 0v7.500" /></>,
+  hosting: <><path d="M3.500 5.500h25v9h-25zM3.500 17.500h25v9h-25z" /><path className="a" d="M7.500 10h5" /><path className="b" d="M7.500 22h5" /><path d="M23.500 10h1.500M23.500 22h1.500" /></>,
+}
+const small = {
+  check: <path d="m5 12.500 4.500 4.500L19 7.500" />,
+  alert: <><circle cx="12" cy="12" r="9" /><path d="M12 7.500v5.500M12 15.500v1.500" /></>,
+  mail: <path d="M3.500 6h17v12.500h-17zM3.500 6.500 12 13l8.500-6.500" />,
+  down: <path d="m6 9.500 6 6 6-6" />,
+  out: <path d="M7 17 17 7M8.500 7H17v8.500" />,
+}
+const draw = (box: number, size: number, width: number, name: string, shape: ReactNode) => (
+  <svg className={`icon ${name}`} viewBox={`0 0 ${box} ${box}`} width={size} height={size} fill="none" stroke="currentColor" strokeWidth={width} aria-hidden="true">{shape}</svg>
 )
+export type IconName = keyof typeof small
+export const Icon = ({ name, size = 20 }: { name: IconName; size?: number }) => draw(24, size, 1.6, name, small[name])
+export const ServiceIcon = ({ name }: { name: keyof typeof service }) => draw(32, 32, 1.25, name, service[name])

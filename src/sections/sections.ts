@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 
-export const MENU = ['home', 'expertise', 'work', 'studio', 'contact'] as const
-type SectionId = (typeof MENU)[number] | 'process'
+/** Links in the middle of the header. Contact has its own button. */
+export const MENU = ['home', 'about', 'services', 'projects'] as const
+type SectionId = (typeof MENU)[number] | 'contact'
 
 /** The section under the middle of the screen, used to mark the current menu link. */
 export function useSection(): SectionId {
