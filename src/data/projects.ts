@@ -35,4 +35,17 @@ export interface Project {
  *     url: 'https://example.com',
  *   },
  */
-export const projects: Project[] = []
+export const projects: Project[] = [{
+  id: 'jj-pizza-express',
+  name: 'J&J Pizza Express',
+  category: { en: 'Restaurant · Concept', 'pt-BR': 'Pizzaria · Demonstração', 'fr-CA': 'Pizzeria · Démonstration' },
+  description: {
+    en: 'From customizing a pizza on a phone to tracking pickup orders in the kitchen. Explore the menu, checkout and staff dashboard.',
+    'pt-BR': 'Da escolha dos ingredientes pelo celular ao preparo na cozinha. Veja o cardápio, a finalização da compra e o painel de pedidos para retirada.',
+    'fr-CA': 'Du choix des garnitures sur mobile à la préparation en cuisine. Découvrez le menu, le paiement et le suivi des commandes à emporter.',
+  },
+  technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe'],
+  image: './jj/home.webp',
+  url: './jj/',
+}]
+

@@ -19,8 +19,8 @@ function ProjectCard({ project: p }: { project: Project }) {
         <p>{text(p.description)}</p>
         <p className="made-with">{p.technologies.join(', ')}</p>
         {p.url && (
-          <a className="visit" href={p.url} target="_blank" rel="noopener">
-            <span className="line">{t.projects.visit}</span><Icon name="out" size={18} /><span className="sr-only"> ({p.name}, {t.projects.newTab})</span>
+          <a className="visit" href={p.id === 'jj-pizza-express' ? p.url + '?lang=' + lang : p.url} target="_blank" rel="noopener">
+            <span className="line">{p.id === 'jj-pizza-express' ? { en: 'View demo', 'pt-BR': 'Ver demonstração', 'fr-CA': 'Voir la démo' }[lang] : t.projects.visit}</span><Icon name="out" size={18} /><span className="sr-only"> ({p.name}, {t.projects.newTab})</span>
           </a>
         )}
       </m.div>
@@ -62,3 +62,4 @@ export function Projects() {
     </section>
   )
 }
+
