@@ -320,3 +320,15 @@ h3 { font-size: 1.1875rem; line-height: 1.35; letter-spacing: -0.015em; font-wei
   .turning path { animation-play-state: paused; }
   .line::after, .button, .button::before, .leaf, .toggle span, .card .icon path, .fold, .shot img, .visit .icon { transition: none; }
 }
+
+.showcase { position: relative; overflow: hidden; padding-inline: clamp(58px,8vw,100px); }
+.switch-site { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; z-index:1; }
+.switch-site.left { left:clamp(6px,2vw,28px); }
+.switch-site.right { right:clamp(6px,2vw,28px); }
+.switch-site:disabled { opacity:.52; cursor:default; }
+.switch-site:enabled:hover { background:var(--text); color:var(--bg); }
+@media(prefers-reduced-motion:no-preference){
+  .slide-site { animation:slideSite .36s ease-out; --shift:40px; }
+  .slide-site.reverse { --shift:-40px; }
+  @keyframes slideSite { from {opacity:0;transform:translateX(var(--shift))} }
+}

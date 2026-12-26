@@ -38,7 +38,7 @@ export interface Project {
 export const projects: Project[] = [{
   id: 'jj-pizza-express',
   name: 'J&J Pizza Express',
-  category: { en: 'Restaurant · Concept', 'pt-BR': 'Pizzaria · Demonstração', 'fr-CA': 'Pizzeria · Démonstration' },
+  category: { en: 'Restaurant', 'pt-BR': 'Pizzaria', 'fr-CA': 'Pizzeria' },
   description: {
     en: 'From customizing a pizza on a phone to tracking pickup orders in the kitchen. Explore the menu, checkout and staff dashboard.',
     'pt-BR': 'Da escolha dos ingredientes pelo celular ao preparo na cozinha. Veja o cardápio, a finalização da compra e o painel de pedidos para retirada.',
@@ -46,6 +46,6 @@ export const projects: Project[] = [{
   },
   technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe'],
   image: './jj/home.webp',
-  url: './jj/',
+  url: 'https://jj-pizza-express-preview.netlify.app/',
 }]
 
