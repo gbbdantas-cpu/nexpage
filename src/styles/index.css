@@ -332,3 +332,15 @@ h3 { font-size: 1.1875rem; line-height: 1.35; letter-spacing: -0.015em; font-wei
   .slide-site.reverse { --shift:-40px; }
   @keyframes slideSite { from {opacity:0;transform:translateX(var(--shift))} }
 }
+.showcase { grid-template-columns:minmax(0,1fr); padding-block:clamp(24px,3vw,44px); }
+.slide-site { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); align-items:center; gap:clamp(18px,3vw,44px); }
+.site-cover { display:block; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.site-cover img { display:block; width:100%; height:auto; }
+.site-title { text-align:left; }
+@media (max-width:800px) {
+  .showcase { padding:14px 14px 22px; }
+  .slide-site { grid-template-columns:minmax(0,1fr); }
+  .site-title { text-align:center; padding-inline:43px; }
+  .site-title h3 { font-size:clamp(18px,4vw,25px); }
+  .showcase .switch-site { top:auto; bottom:31px; transform:none; }
+}

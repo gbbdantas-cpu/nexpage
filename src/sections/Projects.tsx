@@ -47,11 +47,16 @@ export function Projects() {
           </button>)}
           <div aria-live="polite" aria-atomic="true">
             <div key={project?.id} className={direction > 0 ? 'slide-site' : 'slide-site reverse'}>
+              {project?.image && <a className="site-cover" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={project.name + ' — ' + t.projects.visit}>
+                <img src={project.image} alt={project.name} width="1280" height="800" loading="lazy" />
+              </a>}
+              <div className="site-title">
               <h3>{project?.name ?? t.projects.empty}</h3>
               {project?.url ? <a className="visit" href={project.url} target="_blank" rel="noopener noreferrer">
                 <span className="line">{t.projects.visit}</span><Icon name="out" size={18} />
                 <span className="sr-only"> ({project.name}, {t.projects.newTab})</span>
               </a> : <p>{project ? project.name : t.projects.emptyText}</p>}
+              </div>
             </div>
           </div>
         </m.div>
@@ -71,3 +76,4 @@ export function Projects() {
     </section>
   )
 }
+
