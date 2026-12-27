@@ -1,0 +1,130 @@
+[
+  {
+    "id": 0,
+    "nome": "Horizonte Marista",
+    "bairro": "Setor Marista",
+    "tipo": "Apartamento",
+    "preco": 1850000,
+    "area": 181,
+    "quartos": 3,
+    "banhos": 4,
+    "vagas": 3,
+    "lancamento": 1,
+    "fotos": [
+      0,
+      2,
+      5,
+      3,
+      4
+    ],
+    "descricao": "A varanda curva acompanha a sala de estar e abre a vista para a cidade. A cozinha com ilha aproxima quem cozinha de quem chega.",
+    "cidade": "Goiânia",
+    "finalidade": "Comprar"
+  },
+  {
+    "id": 1,
+    "nome": "Casa Ipê",
+    "bairro": "Jardins Paris",
+    "tipo": "Casa",
+    "preco": 3290000,
+    "area": 328,
+    "quartos": 4,
+    "banhos": 5,
+    "vagas": 4,
+    "lancamento": 0,
+    "fotos": [
+      8,
+      6,
+      2,
+      3,
+      4
+    ],
+    "descricao": "A sala se abre para o jardim e a piscina. No andar superior, quatro quartos preservam a privacidade da família.",
+    "cidade": "Goiânia",
+    "finalidade": "Comprar"
+  },
+  {
+    "id": 2,
+    "nome": "Alameda Bueno",
+    "bairro": "Setor Bueno",
+    "tipo": "Apartamento",
+    "preco": 4700,
+    "area": 96,
+    "quartos": 2,
+    "banhos": 2,
+    "vagas": 2,
+    "lancamento": 0,
+    "fotos": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "descricao": "Luz natural na área social, cozinha integrada e espaço para trabalhar em casa.",
+    "cidade": "Goiânia",
+    "finalidade": "Alugar"
+  },
+  {
+    "id": 3,
+    "nome": "Vista do Parque",
+    "bairro": "Jardim Goiás",
+    "tipo": "Cobertura",
+    "preco": 2690000,
+    "area": 243,
+    "quartos": 4,
+    "banhos": 5,
+    "vagas": 3,
+    "lancamento": 1,
+    "fotos": [
+      5,
+      7,
+      2,
+      4
+    ],
+    "descricao": "O terraço amplia a sala de jantar e reserva uma área ao ar livre para receber amigos ao pôr do sol.",
+    "cidade": "Goiânia",
+    "finalidade": "Comprar"
+  },
+  {
+    "id": 4,
+    "nome": "Pátio Oeste",
+    "bairro": "Setor Oeste",
+    "tipo": "Apartamento",
+    "preco": 790000,
+    "area": 83,
+    "quartos": 2,
+    "banhos": 2,
+    "vagas": 1,
+    "lancamento": 0,
+    "fotos": [
+      9,
+      1,
+      3,
+      4
+    ],
+    "descricao": "Planta compacta com dois quartos e circulação curta entre a entrada, a cozinha e a sala.",
+    "cidade": "Goiânia",
+    "finalidade": "Comprar"
+  },
+  {
+    "id": 5,
+    "nome": "Luz do Cerrado",
+    "bairro": "Setor Marista",
+    "tipo": "Apartamento",
+    "preco": 8200,
+    "area": 148,
+    "quartos": 3,
+    "banhos": 3,
+    "vagas": 2,
+    "lancamento": 0,
+    "fotos": [
+      3,
+      2,
+      5,
+      4
+    ],
+    "descricao": "Uma ilha central organiza a cozinha. A varanda ensolarada cria um segundo espaço de convivência.",
+    "cidade": "Goiânia",
+    "finalidade": "Alugar"
+  }
+]
