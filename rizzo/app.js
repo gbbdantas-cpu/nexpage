@@ -38,7 +38,7 @@ function home(){
 main.innerHTML=`<div id="inicio"><picture class="back"><source media="(max-aspect-ratio: 1/1)" srcset="${img}hero-mobile.webp"><img fetchpriority="high" src="${hero}" alt=""></picture>
 <div id="film"></div><div class="shade"></div>
 <div class="copy"><small>Goiânia &nbsp; / &nbsp; Goiás</small><h1><span>Uma nova perspectiva</span><span><i>para o seu futuro.</i></span></h1><p>Encontre imóveis que combinam arquitetura, localização e qualidade de vida.</p><div class="actions"><a class="solid" href="#imoveis">Explorar imóveis ↗</a><a class="pill" href="#lancamentos">Conhecer lançamentos</a></div></div>
-<div class="controls"><button id="replay">↻ &nbsp; Rever introdução</button><a href="#busca" aria-label="Rolar para a busca">↓</a></div><button id="skip">Pular introdução &nbsp; →</button><div id="progress"></div></div>
+<div class="controls"><button id="replay">▶ &nbsp; Assistir à construção</button><a href="#busca" aria-label="Rolar para a busca">↓</a></div><button id="skip">Pular introdução &nbsp; →</button><div id="progress"></div></div>
 <div id="busca">${search()}</div>${catalog()}
 <section id="lancamentos"><small>Em Goiânia · Demonstração</small><h2>Lançamentos</h2><div class="grid duo">${db.filter(p=>p.lancamento).map(card).join('')}</div></section>
 <div id="empreendimentos"><div class="stage"><div class="strip">${scenes.map((s,i)=>photo(i,s)).join('')}</div><div class="stageText"><small>Horizonte Marista · Conceito ilustrativo</small><h2></h2><div><button id="prev" aria-label="Cena anterior">←</button> <span></span> <button id="next" aria-label="Próxima cena">→</button></div><a class="pill" href="#imovel/0">Conhecer empreendimento ↗</a></div></div></div>
@@ -60,26 +60,39 @@ const n=(scene+d+8)%8,el=$('#empreendimentos')
 if(el.offsetHeight>innerHeight+10)scrollTo(0,el.offsetTop+n*(el.offsetHeight-innerHeight)/7)
 showScene(n)
 }
+let currentFilm
 function finish(){
-clearTimeout(timer);document.body.classList.remove('playing')
-const video=$('#film video')
-if(video){video.pause();video.remove()}
-try{sessionStorage.rizzoFilm='1'}catch{}
+clearTimeout(timer)
+document.body.classList.remove('playing')
+if(currentFilm){
+ currentFilm.onplaying=currentFilm.ontimeupdate=currentFilm.onended=null
+ currentFilm.pause()
+ currentFilm.remove()
+ currentFilm=null
+}
 }
 function intro(){
-if(!motion)return
+finish()
 const f=$('#film'),mobile=matchMedia('(max-aspect-ratio: 1/1)').matches
 document.body.classList.add('playing')
 f.innerHTML=[1,2,3].map(n=>'<img src="'+(img+'intro'+n+'.webp')+'" alt="">').join('')
-timer=setTimeout(finish,8000)
-if(window.hasFilm?.[mobile?'mobile':'desktop']){
-const v=document.createElement('video')
+timer=setTimeout(finish,10000)
+if(!window.hasFilm?.[mobile?'mobile':'desktop'])return
+const v=currentFilm=document.createElement('video')
 const source='assets/videos/intro-'+(mobile?'mobile':'desktop')+'.mp4'
-v.muted=true;v.playsInline=true;v.preload='auto';v.src=window.movies?.[source]||source
-v.onplaying=()=>{if(!f.isConnected||!document.body.classList.contains('playing'))return v.pause();f.replaceChildren(v);clearTimeout(timer);timer=setTimeout(finish,11000)}
-v.ontimeupdate=()=>{if(v.currentTime>=8&&document.body.classList.contains('playing')){document.body.classList.remove('playing');try{sessionStorage.rizzoFilm='1'}catch{}}}
-v.onended=finish;v.play().catch(()=>{})
-}}
+v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto'
+v.onplaying=()=>{
+ if(v!==currentFilm||!f.isConnected)return v.pause()
+ f.replaceChildren(v)
+ clearTimeout(timer)
+ timer=setTimeout(finish,15000)
+}
+v.ontimeupdate=()=>{if(v.currentTime>=8)document.body.classList.remove('playing')}
+v.onended=finish
+v.src=window.movies?.[source]||source
+f.append(v)
+v.play().catch(()=>{v.remove();if(currentFilm===v)finish()})
+}
 function details(p){
 active=p;slide=0
 main.innerHTML=`<div class="gallery"><button id="zoom" aria-label="Ampliar foto"></button><div class="switch"><button data-arrow="-1" aria-label="Foto anterior">←</button><span></span><button data-arrow="1" aria-label="Próxima foto">→</button></div></div>
@@ -106,7 +119,7 @@ else if(hash==='favoritos')favorites()
 else if(!$('#inicio')&&!(hash==='contato'&&$('#contato')))home()
 document.title=(p?.nome||'Imóveis em Goiânia')+' | Rizzo Imobiliária'
 if($('#lead'))$('#lead').onsubmit=submit
-if(first===true&&hash==='inicio'){try{if(!sessionStorage.rizzoFilm)intro()}catch{intro()}}
+if(first===true&&hash==='inicio'&&motion){history.scrollRestoration='manual';scrollTo(0,0);intro()}
 const target=document.getElementById(hash)
 if(target)target.scrollIntoView({behavior:motion&&first!==true?'smooth':'instant'})
 else scrollTo(0,0)
