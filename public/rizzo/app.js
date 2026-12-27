@@ -1,7 +1,7 @@
 window.hasFilm={"mobile":true,"desktop":true};
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const main=$('main'), modal=$('dialog'), motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
-const img='assets/images/',hero=img+'hero-desktop.webp'
+const img='assets/images/',hero=img+'hero-desktop.webp?v=4'
 let db=[],saved=[],filters={},timer,scene=0,active,slide=0,observer
 try{saved=JSON.parse(localStorage.rizzo||'[]')}catch{}
 const price=p=>p.preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})+(p.finalidade==='Alugar'?' / mês':'')
@@ -35,7 +35,7 @@ ${p?'<label class="wide">Data desejada<input name="Data" type="date" required mi
 <button class="solid wide">Revisar no WhatsApp ↗</button><div class="wide" role="status">Você revisa e envia a mensagem no WhatsApp. A equipe precisa confirmar a visita.</div></form></section>`
 }
 function home(){
-main.innerHTML=`<div id="inicio"><picture class="back"><source media="(max-aspect-ratio: 1/1)" srcset="${img}hero-mobile.webp"><img fetchpriority="high" src="${hero}" alt=""></picture>
+main.innerHTML=`<div id="inicio"><picture class="back"><source media="(max-aspect-ratio: 1/1)" srcset="${img}hero-mobile.webp?v=4"><img fetchpriority="high" src="${hero}" alt=""></picture>
 <div id="film"></div><div class="shade"></div>
 <div class="copy"><small>Goiânia &nbsp; / &nbsp; Goiás</small><h1><span>Uma nova perspectiva</span><span><i>para o seu futuro.</i></span></h1><p>Encontre imóveis que combinam arquitetura, localização e qualidade de vida.</p><div class="actions"><a class="solid" href="#imoveis">Explorar imóveis ↗</a><a class="pill" href="#lancamentos">Conhecer lançamentos</a></div></div>
 <div class="controls"><button id="replay">▶ &nbsp; Assistir à construção</button><a href="#busca" aria-label="Rolar para a busca">↓</a></div><button id="skip">Pular introdução &nbsp; →</button><div id="progress"></div></div>
@@ -89,9 +89,9 @@ v.onplaying=()=>{
 }
 v.ontimeupdate=()=>{if(v.currentTime>=8)document.body.classList.remove('playing')}
 v.onended=finish
-v.src=window.movies?.[source]||source
+v.src=window.movies?.[source]||source+'?v=4'
 f.append(v)
-v.play().catch(()=>{v.remove();if(currentFilm===v)finish()})
+v.play().catch(()=>{v.remove();if(currentFilm===v){currentFilm=null;clearTimeout(timer);timer=setTimeout(finish,8000)}})
 }
 function details(p){
 active=p;slide=0
